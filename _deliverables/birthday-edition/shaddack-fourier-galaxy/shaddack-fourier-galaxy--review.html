@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shaddack Fourier Galaxy — design review</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#171614;
+    --ink-soft:#3a3530;
+    --paper:#faf7f2;
+    --paper-warm:#f3ede2;
+    --line:rgba(23,22,20,.16);
+    --line-soft:rgba(23,22,20,.08);
+    --amber:#d68b1a;        /* matches dragon eye + cigarette tip accent */
+    --vermilion:#a64224;    /* tie-in with Učijama trademark palette */
+    --aizome:#1e3a52;
+    --keep:#3f7a4e;
+    --change:#a36b1a;
+    --kill:#a13a2c;
+  }
+  html,body{margin:0;background:#e8e3d8;font-family:'Inter',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  body{min-height:100vh}
+
+  /* Typography helpers used inside artboards */
+  .serif{font-family:'Source Serif 4',Georgia,serif}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+  .num{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .small-caps{text-transform:uppercase;letter-spacing:.14em;font-weight:600;font-size:11px}
+
+  /* Generic artboard card style — paper-warm sheet with subtle border */
+  .sheet{
+    width:100%;height:100%;background:var(--paper);
+    padding:36px 40px;box-sizing:border-box;overflow:hidden;
+    display:flex;flex-direction:column;gap:18px;
+    color:var(--ink);
+  }
+  .sheet h2{
+    font-family:'Source Serif 4',Georgia,serif;
+    font-weight:600;font-size:26px;line-height:1.15;margin:0;
+    letter-spacing:-.005em;
+  }
+  .sheet h3{
+    font-family:'Inter',sans-serif;
+    font-weight:600;font-size:13px;margin:0;
+    text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft);
+  }
+  .sheet p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-soft);max-width:62ch}
+  .sheet .lead{font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.5;color:var(--ink);max-width:62ch}
+  .sheet hr{border:0;border-top:1px solid var(--line-soft);margin:4px 0}
+
+  .row{display:flex;gap:18px;align-items:flex-start}
+  .col{display:flex;flex-direction:column;gap:18px}
+  .grow{flex:1 1 0;min-width:0}
+
+  /* Print-scale specimens */
+  .specimen{
+    background:#fff;border:1px solid var(--line);
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .specimen img{display:block;max-width:100%;max-height:100%}
+  .specimen-caption{
+    margin-top:6px;display:flex;justify-content:space-between;
+    font-size:11px;color:var(--ink-soft);font-family:'JetBrains Mono',ui-monospace,monospace;
+  }
+
+  /* Verdict pills */
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;
+    letter-spacing:.04em;text-transform:uppercase;
+    border:1px solid currentColor;background:transparent;
+  }
+  .pill.keep{color:var(--keep)}
+  .pill.change{color:var(--change)}
+  .pill.kill{color:var(--kill)}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+
+  /* Annotation callouts on annotated images */
+  .annot{position:relative;background:#fff;border:1px solid var(--line)}
+  .annot img{display:block;width:100%;height:auto}
+  .annot .pin{
+    position:absolute;width:22px;height:22px;border-radius:50%;
+    background:var(--vermilion);color:#fff;font:600 12px/22px 'Inter',sans-serif;
+    text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.18);
+    transform:translate(-50%,-50%);
+  }
+  .annot .pin.amber{background:var(--amber)}
+  .annot .pin.aizome{background:var(--aizome)}
+
+  /* Note rows for critique */
+  .notes{display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.5}
+  .note{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:flex-start}
+  .note .pinNum{
+    width:22px;height:22px;border-radius:50%;background:var(--vermilion);
+    color:#fff;font:600 12px/22px 'Inter',sans-serif;text-align:center;
+  }
+  .note .pinNum.amber{background:var(--amber)}
+  .note .pinNum.aizome{background:var(--aizome)}
+  .note b{font-weight:600;color:var(--ink)}
+
+  /* Spec rule rows */
+  .rule{
+    display:grid;grid-template-columns:140px 1fr;gap:14px;padding:10px 0;
+    border-bottom:1px solid var(--line-soft);font-size:13px;line-height:1.5;
+  }
+  .rule:last-child{border-bottom:0}
+  .rule .k{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em;padding-top:2px}
+  .rule .v b{font-weight:600}
+
+  /* Swatch chips */
+  .swatch{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+  .swatch i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.1)}
+
+  /* LaTeX header mock for the continuing-mark device */
+  .latex-page{
+    background:#fff;border:1px solid var(--line);
+    width:100%;aspect-ratio:1/1.414;
+    position:relative;padding:32px;box-sizing:border-box;overflow:hidden;
+    font-family:'Source Serif 4',Georgia,serif;
+  }
+  .latex-page .pgn{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:9px;color:#999}
+  .latex-page .mark{
+    position:absolute;top:18px;right:18px;width:36px;height:36px;
+    background-size:contain;background-repeat:no-repeat;background-position:center;
+  }
+  .latex-page .ch-num{font-size:11px;color:#999;letter-spacing:.12em;text-transform:uppercase;font-family:'Inter',sans-serif}
+  .latex-page .ch-title{font-size:18px;font-weight:600;margin-top:4px;line-height:1.15}
+  .latex-page .body{font-size:9px;color:#444;line-height:1.5;margin-top:18px;column-count:1}
+  .latex-page .fakeline{height:7px;background:#eee;margin-bottom:5px;border-radius:1px}
+  .latex-page .fakeline.short{width:60%}
+  .latex-page .fakeline.medium{width:82%}
+
+  /* Per-band thumbnail proposal */
+  .band-card{
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    padding:14px 10px 16px;background:#fff;border:1px solid var(--line);
+    border-radius:6px;text-align:center;
+  }
+  .band-thumb{
+    width:88px;height:88px;background:#fcfaf6;border:1px dashed var(--line);
+    border-radius:3px;display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+  }
+  .band-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+  .band-thumb .prop{
+    position:absolute;bottom:8px;right:6px;
+    background:var(--ink);color:#fff;font:500 9px 'JetBrains Mono',monospace;
+    padding:2px 5px;border-radius:2px;letter-spacing:.04em;
+  }
+  .band-code{font:600 11px 'JetBrains Mono',ui-monospace,monospace;color:var(--amber);letter-spacing:.06em}
+  .band-name{font-size:11px;color:var(--ink);font-weight:600}
+  .band-cue{font-size:10px;color:var(--ink-soft);font-style:italic;line-height:1.35}
+
+  /* Cover proposal sheet */
+  .cover-mock{
+    background:#fff;border:1px solid var(--line);
+    width:100%;aspect-ratio:1/1.414;
+    display:flex;flex-direction:column;align-items:center;
+    padding:6%;box-sizing:border-box;position:relative;
+    font-family:'Source Serif 4',Georgia,serif;
+  }
+  .cover-mock .top{flex:1;display:flex;align-items:flex-start;justify-content:center;width:100%}
+  .cover-mock .bot{flex:0 0 auto;text-align:center;width:100%}
+  .cover-mock img.dragon{display:block;width:65%;height:auto;margin-top:2%}
+  .cover-mock .title{font-weight:700;font-size:22px;line-height:1.1;margin-top:14px}
+  .cover-mock .subtitle{font-size:11px;color:#555;margin-top:8px;line-height:1.4;max-width:80%;margin-left:auto;margin-right:auto}
+  .cover-mock .byline{font-size:10px;color:#888;margin-top:14px;letter-spacing:.06em;text-transform:uppercase}
+  .cover-mock .version{position:absolute;bottom:6%;left:0;right:0;text-align:center;font-size:9px;color:#aaa;font-family:'JetBrains Mono',monospace}
+
+  .cover-mock.full .top{flex:0}
+  .cover-mock.full img.dragon{width:100%;margin-top:0}
+  .cover-mock.full .title{margin-top:auto}
+
+  .cover-mock.cartouche .cartouche{
+    position:absolute;left:8%;right:8%;top:55%;
+    background:rgba(255,255,255,.92);
+    padding:14px 18px 14px;text-align:center;
+    border-top:1px solid #000;border-bottom:1px solid #000;
+  }
+  .cover-mock.cartouche img.dragon{width:78%;margin-top:0}
+  .cover-mock.cartouche .top{padding-top:0}
+
+  /* The "anatomy" callout sheet uses the same image with overlay text labels */
+  .anatomy{position:relative;background:#fff;border:1px solid var(--line)}
+  .anatomy img{display:block;width:100%;height:auto}
+  .anatomy .lbl{
+    position:absolute;font:500 10px 'JetBrains Mono',ui-monospace,monospace;
+    color:var(--ink);background:rgba(255,255,255,.92);
+    padding:2px 6px;border:1px solid var(--line);border-radius:2px;
+    pointer-events:none;letter-spacing:.02em;
+  }
+  .anatomy .leader{
+    position:absolute;height:1px;background:var(--ink);
+    transform-origin:0 0;pointer-events:none;
+  }
+
+  /* Index ribbon at top of canvas */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(250,247,242,.96);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:10px 18px;display:flex;align-items:baseline;gap:18px;
+    font-family:'Inter',sans-serif;
+  }
+  .topbar .t{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:15px}
+  .topbar .s{font-size:12px;color:var(--ink-soft)}
+  .topbar .meta{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft)}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="t">Shaddack's Guide to Fourier's Galaxy</div>
+  <div class="s">design review — last iteration outcomes + character grammar + cover refinement</div>
+  <div class="meta">v0.2.x-opus-iter · 2026-05-25</div>
+</div>
+
+<div id="root" style="padding-top:46px"></div>
+
+<!-- React + Babel -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="assets/design-canvas.jsx"></script>
+
+<script type="text/babel" src="shaddack-fourier-galaxy--review.app.jsx"></script>
+
+</body>
+</html>

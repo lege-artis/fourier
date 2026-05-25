@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1200" width="1900" height="1200">
+  <rect width="1900" height="1200" fill="#faf7f2"></rect>
+  <text x="48" y="58" font-family="Source Serif 4, Georgia, serif" font-size="22" font-weight="600" fill="#171614">Shaddack’s Guide to Fourier’s Galaxy</text>
+  <text x="48" y="79" font-family="Inter, sans-serif" font-size="13" fill="#3a3530">§06 · Hobbit + dragon composition variants — illustrator reference</text>
+  <text x="1852" y="58" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#171614">H6 / 8</text>
+  <text x="1852" y="71" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a3530">v0.3 · annotation overlay</text>
+  <line x1="48" y1="98" x2="1852" y2="98" stroke="#171614" stroke-opacity="0.16"></line>
+  <rect x="48" y="120" width="1200" height="900" fill="#ffffff" stroke="#171614" stroke-opacity="0.16"></rect>
+  <image href="hobbit-dragon-scene.png" x="48" y="120" width="1200" height="900" preserveAspectRatio="none"></image>
+  <g>
+    <rect x="972.4" y="134" width="261.6" height="26" fill="rgba(255,255,255,0.94)" stroke="#a64224"></rect>
+    <text x="984.4" y="152" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#a64224">EDIT · WITHDRAW RING BEHIND CLOAK</text>
+  </g>
+  
+      <g>
+    <ellipse cx="573" cy="581.25" rx="28.5" ry="21" fill="none" stroke="#a64224" stroke-width="3" stroke-dasharray="8,6"></ellipse>
+    <rect x="568" y="538.25" width="33.6" height="18" fill="#fff" stroke="#a64224" stroke-width="1.5"></rect>
+    <text x="574" y="553.25" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#a64224">WAS</text>
+  </g>
+      <g>
+    <ellipse cx="228" cy="855" rx="19.5" ry="13.5" fill="none" stroke="#3f7a4e" stroke-width="3" stroke-dasharray="8,6"></ellipse>
+    <rect x="223" y="819.5" width="141.6" height="18" fill="#3f7a4e" stroke="#3f7a4e" stroke-width="0"></rect>
+    <text x="229" y="834.5" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#fff">NOW · behind cloak</text>
+  </g>
+      <g>
+    <path d="M 573 581.25 Q 408 720 249 847.5" fill="none" stroke="#a64224" stroke-width="3" stroke-dasharray="8,6"></path>
+    <polygon points="249,847.5 266.4871415380028,843.731727075986 256.47766658359046,831.2493230151894" fill="#a64224"></polygon>
+  </g>
+      <g><rect x="618" y="570" width="164" height="44" fill="#a64224"></rect><text x="628" y="589" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#fff">arm tucks back</text><text x="628" y="607" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#fff">cloak drapes wider</text></g>
+    
+  <g>
+    <rect x="56" y="990" width="250.4" height="22" fill="rgba(255,255,255,0.92)"></rect>
+    <text x="66" y="1007" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500" fill="#171614">H6 · ring held back — hesitation</text>
+  </g>
+  <text x="1290" y="133" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#a64224" letter-spacing="2">C-TIER · NARRATIVE BEAT</text>
+<text x="1290" y="204" font-family="Source Serif 4, Georgia, serif" font-size="76" font-weight="600" fill="#171614">H6</text>
+<text x="1290" y="248" font-family="Source Serif 4, Georgia, serif" font-size="26" font-weight="500" fill="#3a3530">Ring held back</text>
+<line x1="1290" y1="274" x2="1848" y2="274" stroke="#171614" stroke-opacity="0.16"></line>
+<text x="1290" y="307" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#3a3530" letter-spacing="2">SCENE CUE</text>
+<text x="1290" y="336" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">Hesitation. Ring withdrawn behind the cloak; viewer sees</text>
+<text x="1290" y="360" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">only the closed fist behind the hobbit&#39;s back. Face still</text>
+<text x="1290" y="384" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">turned to the dragon, body angled slightly away.</text>
+<text x="1290" y="423" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#3a3530" letter-spacing="2">CHANGE FROM H1</text>
+<circle cx="1295" cy="442" r="5" fill="#a64224"></circle>
+<text x="1312" y="448" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">Right arm bends BEHIND the cloak — fist suggested as a small</text>
+<text x="1312" y="469" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">knuckle bump in the cloak fabric.</text>
+<circle cx="1295" cy="492" r="5" fill="#a64224"></circle>
+<text x="1312" y="498" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">Cloak drapes wider on the dragon-side; the figure&#39;s silhouette</text>
+<text x="1312" y="519" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">closes inward.</text>
+<circle cx="1295" cy="542" r="5" fill="#a64224"></circle>
+<text x="1312" y="548" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">Face still looks up at the dragon — the body falters, the gaze</text>
+<text x="1312" y="569" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">hasn&#39;t.</text>
+<line x1="1290" y1="940" x2="1848" y2="940" stroke="#171614" stroke-opacity="0.08"></line>
+<text x="1290" y="967" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#3a3530" letter-spacing="2">USE CASE</text>
+<text x="1290" y="993" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#171614">READS AS</text>
+<text x="1390" y="993" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">Doubt mid-action. Chapter mark for</text>
+<text x="1390" y="1009" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">hesitation/return-to-questions chapters.</text>
+<text x="1290" y="1029" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#171614">PAIR WITH</text>
+<text x="1390" y="1029" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">Open with H6, close with H1 or H7 in the same chapter.</text>
+  <line x1="48" y1="1130" x2="1852" y2="1130" stroke="#171614" stroke-opacity="0.16"></line>
+  <text x="48" y="1156" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#3a3530">base: hobbit-dragon-scene.png · annotation only</text>
+  <text x="1852" y="1156" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#3a3530">H6 · ANNOTATED</text>
+</svg>

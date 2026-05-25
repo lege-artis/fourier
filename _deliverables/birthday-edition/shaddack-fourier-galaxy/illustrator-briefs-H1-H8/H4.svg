@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1200" width="1900" height="1200">
+  <rect width="1900" height="1200" fill="#faf7f2"></rect>
+  <text x="48" y="58" font-family="Source Serif 4, Georgia, serif" font-size="22" font-weight="600" fill="#171614">Shaddack’s Guide to Fourier’s Galaxy</text>
+  <text x="48" y="79" font-family="Inter, sans-serif" font-size="13" fill="#3a3530">§06 · Hobbit + dragon composition variants — illustrator reference</text>
+  <text x="1852" y="58" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#171614">H4 / 8</text>
+  <text x="1852" y="71" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a3530">v0.3 · annotation overlay</text>
+  <line x1="48" y1="98" x2="1852" y2="98" stroke="#171614" stroke-opacity="0.16"></line>
+  <rect x="48" y="120" width="1200" height="900" fill="#ffffff" stroke="#171614" stroke-opacity="0.16"></rect>
+  <image href="hobbit-dragon-scene.png" x="48" y="120" width="1200" height="900" preserveAspectRatio="none"></image>
+  <g>
+    <rect x="1008.4" y="134" width="225.6" height="26" fill="rgba(255,255,255,0.94)" stroke="#a64224"></rect>
+    <text x="1020.4" y="152" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#a64224">EDIT · RING SET DOWN BETWEEN</text>
+  </g>
+  
+      <g>
+    <ellipse cx="573" cy="581.25" rx="28.5" ry="21" fill="none" stroke="#a64224" stroke-width="3" stroke-dasharray="8,6"></ellipse>
+    <rect x="568" y="538.25" width="33.6" height="18" fill="#fff" stroke="#a64224" stroke-width="1.5"></rect>
+    <text x="574" y="553.25" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#a64224">WAS</text>
+  </g>
+      <g>
+    <ellipse cx="618" cy="975" rx="45" ry="13.5" fill="none" stroke="#3f7a4e" stroke-width="3" stroke-dasharray="8,6"></ellipse>
+    <rect x="613" y="939.5" width="120" height="18" fill="#3f7a4e" stroke="#3f7a4e" stroke-width="0"></rect>
+    <text x="619" y="954.5" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#fff">NOW · on ground</text>
+  </g>
+      <g>
+    <path d="M 588 603 Q 610.5 795 618 960" fill="none" stroke="#a64224" stroke-width="3" stroke-dasharray="8,6"></path>
+    <polygon points="618,960 625.265225746984,943.653242069286 609.2817291036192,944.3797646439845" fill="#a64224"></polygon>
+  </g>
+      <g><rect x="633" y="570" width="188" height="44" fill="#a64224"></rect><text x="643" y="589" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#fff">right hand opens</text><text x="643" y="607" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#fff">palm-down toward ring</text></g>
+    
+  <g>
+    <rect x="56" y="990" width="502.40000000000003" height="22" fill="rgba(255,255,255,0.92)"></rect>
+    <text x="66" y="1007" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500" fill="#171614">H4 · ring on the ground — hobbit gestures, decision is the dragon&#39;s</text>
+  </g>
+  <text x="1290" y="133" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#a64224" letter-spacing="2">B-TIER · CHAPTER DIVIDER</text>
+<text x="1290" y="204" font-family="Source Serif 4, Georgia, serif" font-size="76" font-weight="600" fill="#171614">H4</text>
+<text x="1290" y="248" font-family="Source Serif 4, Georgia, serif" font-size="26" font-weight="500" fill="#3a3530">Ring on the ground</text>
+<line x1="1290" y1="274" x2="1848" y2="274" stroke="#171614" stroke-opacity="0.16"></line>
+<text x="1290" y="307" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#3a3530" letter-spacing="2">SCENE CUE</text>
+<text x="1290" y="336" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">Hobbit&#39;s right hand opens palm-down, gesturing at the gold</text>
+<text x="1290" y="360" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">ring lying on the ground tufts between him and the dragon.</text>
+<text x="1290" y="384" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">The decision rests with the dragon. Hobbit&#39;s gaze stays on</text>
+<text x="1290" y="408" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">the dragon&#39;s eye.</text>
+<text x="1290" y="447" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#3a3530" letter-spacing="2">CHANGE FROM H1</text>
+<circle cx="1295" cy="466" r="5" fill="#a64224"></circle>
+<text x="1312" y="472" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">Ring leaves the hand — placed flat on the ground tufts roughly</text>
+<text x="1312" y="493" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">midway between the figures.</text>
+<circle cx="1295" cy="516" r="5" fill="#a64224"></circle>
+<text x="1312" y="522" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">Right arm LOWERS to a palm-down &#34;presenting&#34; gesture; no longer</text>
+<text x="1312" y="543" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">reaches up.</text>
+<circle cx="1295" cy="566" r="5" fill="#a64224"></circle>
+<text x="1312" y="572" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">Add a faint shadow under the ring to anchor it on the ground</text>
+<text x="1312" y="593" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">line (already in source).</text>
+<line x1="1290" y1="940" x2="1848" y2="940" stroke="#171614" stroke-opacity="0.08"></line>
+<text x="1290" y="967" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#3a3530" letter-spacing="2">USE CASE</text>
+<text x="1290" y="993" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#171614">READS AS</text>
+<text x="1390" y="993" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">Ground-up composition. Gives the dragon the agency.</text>
+<text x="1390" y="1009" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">Reflective chapter.</text>
+<text x="1290" y="1029" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#171614">RISK</text>
+<text x="1390" y="1029" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">The ground tuft line gets crowded — keep the ring on the</text>
+<text x="1390" y="1045" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">LEFT half of the tuft band.</text>
+  <line x1="48" y1="1130" x2="1852" y2="1130" stroke="#171614" stroke-opacity="0.16"></line>
+  <text x="48" y="1156" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#3a3530">base: hobbit-dragon-scene.png · annotation only</text>
+  <text x="1852" y="1156" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#3a3530">H4 · ANNOTATED</text>
+</svg>

@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1200" width="1900" height="1200">
+  <rect width="1900" height="1200" fill="#faf7f2"></rect>
+  <text x="48" y="58" font-family="Source Serif 4, Georgia, serif" font-size="22" font-weight="600" fill="#171614">Shaddack’s Guide to Fourier’s Galaxy</text>
+  <text x="48" y="79" font-family="Inter, sans-serif" font-size="13" fill="#3a3530">§06 · Hobbit + dragon composition variants — illustrator reference</text>
+  <text x="1852" y="58" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#171614">H1 / 8</text>
+  <text x="1852" y="71" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a3530">v0.3 · canonical illustration</text>
+  <line x1="48" y1="98" x2="1852" y2="98" stroke="#171614" stroke-opacity="0.16"></line>
+  <rect x="48" y="120" width="1200" height="900" fill="#ffffff" stroke="#171614" stroke-opacity="0.16"></rect>
+  <image href="hobbit-dragon-scene.png" x="48" y="120" width="1200" height="900" preserveAspectRatio="none"></image>
+  <g>
+    <rect x="1051.6" y="134" width="182.4" height="26" fill="rgba(255,255,255,0.94)" stroke="#3f7a4e"></rect>
+    <text x="1063.6" y="152" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#3f7a4e">CANONICAL · SHIP AS-IS</text>
+  </g>
+  
+      <g><circle cx="409.5" cy="697.5" r="18" fill="#d68b1a" stroke="#fff" stroke-width="3"></circle><text x="409.5" y="703.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#fff">1</text></g>
+      <g><circle cx="573" cy="581.25" r="18" fill="#d68b1a" stroke="#fff" stroke-width="3"></circle><text x="573" y="587.25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#fff">2</text></g>
+      <g><circle cx="700.5" cy="622.5" r="18" fill="#d68b1a" stroke="#fff" stroke-width="3"></circle><text x="700.5" y="628.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#fff">3</text></g>
+      <g transform="translate(1018 924)">
+        <rect width="216" height="72" fill="rgba(255,255,255,0.94)" stroke="rgba(23,22,20,0.16)"></rect>
+        <text x="12" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#171614">AMBER ACCENT READING ORDER</text>
+        <text x="12" y="40" font-family="Inter, sans-serif" font-size="11" fill="#3a3530">① cloak clasp  ② ring  ③ cigarette ember</text>
+        <text x="12" y="58" font-family="Inter, sans-serif" font-size="11" fill="#3a3530">— hobbit warmth → dragon heat</text>
+      </g>
+    
+  <g>
+    <rect x="56" y="990" width="516.8" height="22" fill="rgba(255,255,255,0.92)"></rect>
+    <text x="66" y="1007" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500" fill="#171614">H1 · ring offering — hand-illustrated canonical · no changes required</text>
+  </g>
+  <text x="1290" y="133" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#3f7a4e" letter-spacing="2">SHIP FIRST · CANONICAL · A-TIER</text>
+<text x="1290" y="204" font-family="Source Serif 4, Georgia, serif" font-size="76" font-weight="600" fill="#171614">H1</text>
+<text x="1290" y="248" font-family="Source Serif 4, Georgia, serif" font-size="26" font-weight="500" fill="#3a3530">Canonical port — ring offering</text>
+<line x1="1290" y1="274" x2="1848" y2="274" stroke="#171614" stroke-opacity="0.16"></line>
+<text x="1290" y="307" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#3a3530" letter-spacing="2">SCENE CUE</text>
+<text x="1290" y="336" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">Hobbit-traveler stands at the dragon&#39;s left, walking staff</text>
+<text x="1290" y="360" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">in LEFT hand, right arm extended forward and up, offering a</text>
+<text x="1290" y="384" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">simple gold ring held between thumb and forefinger. Eyes</text>
+<text x="1290" y="408" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">meet. The dragon&#39;s cigarette smoke and the held-up ring</text>
+<text x="1290" y="432" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">share the negative space between them.</text>
+<text x="1290" y="471" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#3a3530" letter-spacing="2">VARIANT NOTES</text>
+<circle cx="1295" cy="490" r="5" fill="#3f7a4e"></circle>
+<text x="1312" y="496" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">This is the hand-illustrated CANONICAL SOURCE — every other</text>
+<text x="1312" y="517" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">variant references it. Three amber accents read in order: ①</text>
+<text x="1312" y="538" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">cloak clasp · ② held ring · ③ cigarette ember + dragon&#39;s eye.</text>
+<circle cx="1295" cy="561" r="5" fill="#3f7a4e"></circle>
+<text x="1312" y="567" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">Composition is set: do not rescale the hobbit or move the</text>
+<text x="1312" y="588" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">dragon. All H-variants below are described as deltas from this</text>
+<text x="1312" y="609" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">image.</text>
+<circle cx="1295" cy="632" r="5" fill="#3f7a4e"></circle>
+<text x="1312" y="638" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">If only one composition is delivered, this is the one. It</text>
+<text x="1312" y="659" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">anchors the cover, §06, and the §07 resolution.</text>
+<line x1="1290" y1="940" x2="1848" y2="940" stroke="#171614" stroke-opacity="0.08"></line>
+<text x="1290" y="967" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#3a3530" letter-spacing="2">LOCKED GRAMMAR (ALL VARIANTS)</text>
+<text x="1290" y="993" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#171614">FIGURE</text>
+<text x="1390" y="993" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">3–3.5 heads tall · round belly · oversized hairy-top feet,</text>
+<text x="1390" y="1009" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">no shoes.</text>
+<text x="1290" y="1029" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#171614">LINE</text>
+<text x="1390" y="1029" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">Pen-ink, ~1.2pt, trembling. Looser than the dragon</text>
+<text x="1390" y="1045" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">contour.</text>
+<text x="1290" y="1065" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#171614">COSTUME</text>
+<text x="1390" y="1065" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">Linen shirt + open vest + knee breeches + gray cloak with</text>
+<text x="1390" y="1081" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">amber clasp.</text>
+<text x="1290" y="1101" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#171614">STAFF</text>
+<text x="1390" y="1101" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">Held in LEFT hand. Plain wood, knob top.</text>
+<text x="1290" y="1137" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#171614">PALETTE</text>
+<text x="1390" y="1137" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">Ink #171614 · amber #d68b1a · vest/breeches watercolour</text>
+<text x="1390" y="1153" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">wash. No other colour.</text>
+<text x="1290" y="1173" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#171614">FORBIDDEN</text>
+<text x="1390" y="1173" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">Named-character likenesses. Pointy elf-ears. Anime in</text>
+<text x="1390" y="1189" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">hobbit lane.</text>
+  <line x1="48" y1="1130" x2="1852" y2="1130" stroke="#171614" stroke-opacity="0.16"></line>
+  <text x="48" y="1156" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#3a3530">source: assets/shaddack-fourier-galaxy/hobbit-dragon-scene.png · hand-illustration, watercolour</text>
+  <text x="1852" y="1156" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#3a3530">H1 · CANONICAL</text>
+</svg>

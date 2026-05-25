@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1200" width="1900" height="1200">
+  <rect width="1900" height="1200" fill="#faf7f2"></rect>
+  <text x="48" y="58" font-family="Source Serif 4, Georgia, serif" font-size="22" font-weight="600" fill="#171614">Shaddack’s Guide to Fourier’s Galaxy</text>
+  <text x="48" y="79" font-family="Inter, sans-serif" font-size="13" fill="#3a3530">§06 · Hobbit + dragon composition variants — illustrator reference</text>
+  <text x="1852" y="58" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#171614">H2 / 8</text>
+  <text x="1852" y="71" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a3530">v0.3 · annotation overlay</text>
+  <line x1="48" y1="98" x2="1852" y2="98" stroke="#171614" stroke-opacity="0.16"></line>
+  <rect x="48" y="120" width="1200" height="900" fill="#ffffff" stroke="#171614" stroke-opacity="0.16"></rect>
+  <image href="hobbit-dragon-scene.png" x="48" y="120" width="1200" height="900" preserveAspectRatio="none"></image>
+  <g>
+    <rect x="1037.2" y="134" width="196.8" height="26" fill="rgba(255,255,255,0.94)" stroke="#a64224"></rect>
+    <text x="1049.2" y="152" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#a64224">EDIT · RE-POSE RIGHT ARM</text>
+  </g>
+  
+      <g>
+    <ellipse cx="573" cy="581.25" rx="28.5" ry="21" fill="none" stroke="#a64224" stroke-width="3" stroke-dasharray="8,6"></ellipse>
+    <rect x="568" y="538.25" width="33.6" height="18" fill="#fff" stroke="#a64224" stroke-width="1.5"></rect>
+    <text x="574" y="553.25" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#a64224">WAS</text>
+  </g>
+      <g>
+    <ellipse cx="453" cy="772.5" rx="34.5" ry="19.5" fill="none" stroke="#3f7a4e" stroke-width="3" stroke-dasharray="8,6"></ellipse>
+    <rect x="448" y="731" width="33.6" height="18" fill="#3f7a4e" stroke="#3f7a4e" stroke-width="0"></rect>
+    <text x="454" y="746" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#fff">NOW</text>
+  </g>
+      <g>
+    <path d="M 588 603 Q 550.5 690 490.5 772.5" fill="none" stroke="#a64224" stroke-width="3" stroke-dasharray="8,6"></path>
+    <polygon points="490.5,772.5 506.3806358372263,764.2655962325493 493.4408584883752,754.8548490697485" fill="#a64224"></polygon>
+  </g>
+      <g><rect x="333" y="855" width="148" height="44" fill="#a64224"></rect><text x="343" y="874" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#fff">lower both hands</text><text x="343" y="892" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#fff">cupped palm</text></g>
+    
+  <g>
+    <rect x="56" y="990" width="466.40000000000003" height="22" fill="rgba(255,255,255,0.92)"></rect>
+    <text x="66" y="1007" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500" fill="#171614">H2 · ring on cupped palm — same scene, lower the offering hand</text>
+  </g>
+  <text x="1290" y="133" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#a64224" letter-spacing="2">B-TIER</text>
+<text x="1290" y="204" font-family="Source Serif 4, Georgia, serif" font-size="76" font-weight="600" fill="#171614">H2</text>
+<text x="1290" y="248" font-family="Source Serif 4, Georgia, serif" font-size="26" font-weight="500" fill="#3a3530">Ring on cupped palm</text>
+<line x1="1290" y1="274" x2="1848" y2="274" stroke="#171614" stroke-opacity="0.16"></line>
+<text x="1290" y="307" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#3a3530" letter-spacing="2">SCENE CUE</text>
+<text x="1290" y="336" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">Both hands brought together at waist height; the gold ring</text>
+<text x="1290" y="360" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">rests on open, cupped palms held low. Reverent, cautious</text>
+<text x="1290" y="384" font-family="Source Serif 4, Georgia, serif" font-size="17" fill="#171614">offering — body language quieter than H1.</text>
+<text x="1290" y="423" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#3a3530" letter-spacing="2">CHANGE FROM H1</text>
+<circle cx="1295" cy="442" r="5" fill="#a64224"></circle>
+<text x="1312" y="448" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">Right arm comes DOWN from raised offering to chest-height; left</text>
+<text x="1312" y="469" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">hand joins it. Staff tucked under the inner elbow.</text>
+<circle cx="1295" cy="492" r="5" fill="#a64224"></circle>
+<text x="1312" y="498" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">Head still turns toward the dragon. Eye-line lowers by ~15°.</text>
+<circle cx="1295" cy="521" r="5" fill="#a64224"></circle>
+<text x="1312" y="527" font-family="Inter, sans-serif" font-size="14" fill="#3a3530">Dragon, cloak, costume — UNCHANGED.</text>
+<line x1="1290" y1="940" x2="1848" y2="940" stroke="#171614" stroke-opacity="0.08"></line>
+<text x="1290" y="967" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#3a3530" letter-spacing="2">USE CASE</text>
+<text x="1290" y="993" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#171614">READS AS</text>
+<text x="1390" y="993" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">Humble / cautious offering. Good chapter divider for</text>
+<text x="1390" y="1009" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">hesitation chapters.</text>
+<text x="1290" y="1029" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#171614">PAIR WITH</text>
+<text x="1390" y="1029" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">H6 (ring held back) as a doubt → resolve micro-arc.</text>
+<text x="1290" y="1065" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#171614">AVOID</text>
+<text x="1390" y="1065" font-family="Inter, sans-serif" font-size="12" fill="#3a3530">Dropping the staff — keeps the silhouette compact.</text>
+  <line x1="48" y1="1130" x2="1852" y2="1130" stroke="#171614" stroke-opacity="0.16"></line>
+  <text x="48" y="1156" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#3a3530">base: hobbit-dragon-scene.png · annotation only — illustrator must re-pose right arm + add left hand</text>
+  <text x="1852" y="1156" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#3a3530">H2 · ANNOTATED</text>
+</svg>
