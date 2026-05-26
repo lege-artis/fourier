@@ -108,3 +108,7 @@ docs/shad/*.synctex.gz
 
 # Build-in-place EPUB duplicate — canonical lives at _deliverables/birthday-edition/inspection/
 docs/shad/shad-guide.epub
+
+# Per-machine compiled outputs from example scripts (with embedded debug paths)
+examples/shad/**/run_*_kernel
+**/*.dSYM/
