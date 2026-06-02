@@ -38,8 +38,9 @@ Optional but useful:
 | **D3** | IEEE-754 corner-case test set — denormals, ±0, NaN propagation, ±∞ | (best practice; complements C1) | `shared/ieee754-corners/dft.md` + `backends/<lang>/tests/test_ieee754_corners.*` | ~2–3 h |
 | **D4** | Empirical O(N log N) complexity audit (nightly, not per-commit) | **C4** | `backends/<lang>/tests/complexity_audit.*` + `.github/workflows/nightly-complexity.yml` + `_audit/complexity-audit-log.md` | ~3–4 h |
 | **D5** | Cross-backend bit-identity CI assertion across hand-rolled matrix | **C2** | `tests/cross_backend/test_bit_identity.py` + `.github/workflows/cross-backend.yml` | ~2–3 h |
+| **D6** | Shaddack empirical FFT-regression fixtures — ≥7 production-quality signal+spectrum pairs from B1–B7 Shaddack pipelines, validated at Python NumPy/SciPy worst-error bounds | **C1 extension** (empirical anchor) + complements **C2** (cross-backend bit-identity) | `shared/shaddack-empirical/dft.md` + `shared/shaddack-empirical/<domain>/*.json` + `backends/<lang>/tests/test_shaddack_empirical.*` | ~2–3 h |
 
-All five are independent and may run in parallel sub-sessions. **Suggested order if sequential:** D1 → D2 → D5 → D3 → D4. D1 + D2 deliver the highest reader-impact; D5 formalises the v0.2.0 implicit finding; D3 + D4 are infrastructure-leaning.
+All six are independent and may run in parallel sub-sessions. **Suggested order if sequential:** D1 → D2 → D5 → D3 → D4 → D6. D1 + D2 deliver the highest reader-impact; D5 formalises the v0.2.0 implicit finding; D3 + D4 are infrastructure-leaning; D6 completes the empirical coverage arc across the Shaddack domain chapters.
 
 **C3 (per-routine textbook citation)** is a separate, smaller workstream — handled as a side-quest within D1 since you'll be touching the routine headers to add the textbook anchors anyway. See §3.6 below.
 
@@ -169,6 +170,43 @@ CI wires the grep audit as a pre-build step in each backend's workflow (`.github
 
 **Acceptance gate C3 side-quest:** Every public routine in Fortran + C++ backends has a citation header; grep audit script returns clean; CI fails when a citation is removed.
 
+### §3.7 D6 — Shaddack empirical FFT-regression fixtures
+
+**Purpose.** Fold the Shaddack birthday-edition production FFT analyses (7 engineering domains across chapters B1–B7) into the canonical reference as regression test fixtures. These are production-quality (signal, spectrum) pairs validated against Python NumPy/SciPy output — the empirical complement to D1's textbook-verbatim tier.
+
+**Full specification:** `shared/shaddack-empirical/dft.md` — read this file before implementing D6.
+
+**Three-stage delivery:**
+
+**D6.1 — Fixture generation.** Run each Shaddack pipeline with locked RNG seed (or, if the pipeline is not yet present under `examples/shad/`, generate a synthetic signal from the same physical parameters documented in the chapter narrative). Capture `(input_array, fft_output)`, compute physical-anchor verification, write to `shared/shaddack-empirical/<domain>/<name>.json`. Author `shared/shaddack-empirical/generate_fixtures.py` as the deterministic generator. Target: 7 JSON files committed; generator is re-runnable and produces byte-identical output.
+
+Fixture set (preferred v0.2.1 selection — 7 total):
+- **SE-B1-S2**: 1 kHz square wave at 50 kHz fs, N=5000 — `probe_b1_squarewave.py` / `b1_s2_squarewave.csv`
+- **SE-B1-S3**: 1 kHz triangle wave at 50 kHz fs, N=5000 — `probe_b1_triangle.py`
+- **SE-B1-S4**: Series RLC step response at 50 kHz — `probe_b1_rlc.py`
+- **SE-B3**: Vibration bearing-fault (BPFO) signal, rng_seed=42
+- **SE-B4**: RC low-pass step response, rng_seed=42
+- **SE-B6**: Pulsar timing surrogate (B1913+16), rng_seed=42
+- **SE-B7**: Reactor neutron-count flicker, rng_seed=42
+
+If any band's pipeline does not yet exist under `examples/shad/`, set `provenance.source_pipeline = "synthetic-from-shad-narrative"` in the JSON and document the substitution parameters used.
+
+**D6.2 — Per-backend test programs.** One test program per backend: `backends/fortran/tests/test_shaddack_empirical.f90`, `backends/cpp/tests/test_shaddack_empirical.cpp`. (Pascal + Rust follow when those ports land.) Each reads all 7 JSON fixtures and runs two assertion layers:
+1. Element-wise tolerance at Option G (1e-13 × √N) — same discipline as the existing golden-vector tests.
+2. Physical-anchor narrow-band feature checks: for each `verification.narrow_band_features` entry, locate `output[bin_index]`, compute amplitude `= 2·|output[bin_index]|/N`, assert against `expected_amplitude` within `tolerance_rel`.
+
+See `shared/shaddack-empirical/dft.md §5` for the full test-program structure.
+
+**D6.3 — Cross-backend bit-identity extension.** Extend `tests/cross_backend/test_bit_identity.py` (D5 deliverable) to include the 7 Shaddack-empirical fixtures in its fixture loop. After this extension the combined fixture corpus for bit-identity CI is:
+- `shared/golden-vectors/dft_n=*.json` (6 — v0.2.0 baseline)
+- `shared/textbook-verbatim/*.json` (6+ — D1)
+- `shared/golden-vectors/cooley-tukey-1965-n8.json` (1 — D2)
+- `shared/shaddack-empirical/**/*.json` (7 — D6)
+
+Total: 20+ fixtures across pairwise (Fortran, C++) comparisons.
+
+**Sourcing note.** Unlike D1 (which requires Pete to transcribe textbook numerics), D6 fixtures are fully self-contained: the Python generator produces them from pipeline code + CSV data. No Pete input is needed for D6.1.
+
 ---
 
 ## §4. Acceptance gates (rollup)
@@ -180,7 +218,70 @@ CI wires the grep audit as a pre-build step in each backend's workflow (`.github
 | D3 | 7/7 IEEE-754 corners green per backend | `v0.0.X-d3-ieee754-corners-green` |
 | D4 | Nightly workflow runs green; slope in band; audit doc human-readable | `v0.0.X-d4-complexity-audit-green` |
 | D5 | Pairwise hex-identity across hand-rolled matrix; red on deliberate drift | `v0.0.X-d5-bit-identity-ci-green` |
-| **Rollup** | All 5 gates green for Fortran + C++; Pascal scaffold ready (tests + workflows extend to Pascal trivially when port lands) | **`v0.2.1`** with RELEASE-NOTES-v0.2.1.md authored mirroring v0.2.0 |
+| D6 | 7 Shaddack-empirical fixtures green per backend (Fortran + C++ at SS-C close; Pascal + Rust extend trivially when SS-A + SS-B land); generator script re-runnable to byte-identical output | `v0.0.X-d6-shaddack-empirical-green` |
+| **Rollup** | All 6 gates green for Fortran + C++ (D1–D5 + D6); Pascal scaffold ready (tests + workflows extend to Pascal + Rust trivially when those ports land) | **`v0.2.1`** with RELEASE-NOTES-v0.2.1.md authored mirroring v0.2.0 |
+
+---
+
+## §5. Out of scope
+
+- **Pascal backend implementation** — handled separately in `_handoffs/v0.2.x-multi-language-ports/JOB-2-FOURIER-V0.2-PASCAL-REFRESHED.md`. The testbed expansion here is **forward-compatible** with Pascal (the test programs are per-backend so Pascal port adds its own copy when it lands).
+- **Rust backend implementation** — handled separately in `_handoffs/v0.2.x-multi-language-ports/JOB-3-FOURIER-V0.2-RUST.md`. Same forward-compatibility.
+- **Translations** of any text into CS / JA / DE / IT — v0.1.1+ workstream.
+- **Stage 5 performance flags** — D4 measures complexity at clarity-flag build to verify the algorithm IS O(N log N); Stage 5 will re-measure at perf-flag build to characterise constant-factor performance. Stage 5 is gated v0.5+ and not in scope here.
+- **Shad-tier chapter authoring or revision** — separate workstream. D6 fixtures DERIVE from existing Shad-tier B1–B7 pipelines + chapter narrative parameters; D6 does NOT modify narrative text or chapter figures. If a Shad-tier chapter doesn't yet have its pipeline implemented in `examples/shad/`, D6.1 uses the synthetic-from-shad-narrative fallback per §3.7 — no upstream chapter dependency.
+- **GW-solver-project** — parallel project; do not touch.
+
+---
+
+## §6. References (citations the brief itself uses)
+
+- Press, W. H., Flannery, B. P., Teukolsky, S. A., & Vetterling, W. T. (1986). *Numerical Recipes in Pascal: The Art of Scientific Computing*. Cambridge University Press. — Pascal pedagogical anchor (D1).
+- Press, W. H., Teukolsky, S. A., Vetterling, W. T., & Flannery, B. P. (2007). *Numerical Recipes: The Art of Scientific Computing*, 3rd ed. Cambridge University Press. — modern Fortran + C++ anchor (D1).
+- Cooley, J. W., & Tukey, J. W. (1965). An algorithm for the machine calculation of complex Fourier series. *Math. Comp.*, 19(90), 297–301. — algorithmic origin anchor (D2).
+- IEEE Std 754-2019, *IEEE Standard for Floating-Point Arithmetic*. — corner-case behavior reference (D3).
+- Higham, N. J. (2002). *Accuracy and Stability of Numerical Algorithms*, 2nd ed. SIAM. §4.2 — sqrt(N) accumulated-rounding scaling (D4 + D6 Option G tolerance).
+- Brigham, E. O. (1988). *The Fast Fourier Transform and Its Applications*. Prentice-Hall. §6.3 — analytical Fourier series of square / triangle / RLC step responses (D6 B1 physical anchors).
+- Lyne, A. G., & Graham-Smith, F. (2012). *Pulsar Astronomy*, 4th ed. Cambridge University Press. — pulsar timing spectral analysis (D6 B6 anchor).
+- Williams, M. M. R. (1974). *Random Processes in Nuclear Reactors*. Pergamon Press. — reactor neutron-count flicker noise (D6 B7 anchor).
+- `_config/LEGE-ARTIS-LANGUAGE-DOCTRINE-v0.1.md` §4.4 — the C1–C4 contract.
+
+---
+
+## §7. STATUS report template
+
+At end of work, author `_handoffs/v0.2.x-testbed-expansion-c1-c4/STATUS-REPORT-FILLED.md` with:
+
+1. Per-deliverable D1..D6 status (PASS / PARTIAL / BLOCKED) + commit hashes for each green checkpoint
+2. C3 side-quest status: routines audited, allowlist entries authored, grep audit wired
+3. Tag-at-green log: which tags lit when, on which commits
+4. Cross-backend bit-identity report: the actual hex-identity table for the (6 golden + 6+ textbook-verbatim + 1 Cooley-Tukey + 7 Shaddack-empirical) fixtures × (Fortran, C++) pairs
+5. Complexity audit baseline: the regression coefficients + residuals for Fortran + C++ at the v0.2.1 baseline
+6. Blockers / open questions for v0.2.2 (when Pascal lands, when Rust lands)
+7. RELEASE-NOTES-v0.2.1.md authored, ready for Pete's review
+8. D6 fixture inventory report: 7 fixtures committed; per-fixture provenance (real pipeline vs synthetic-from-shad-narrative); generator-script reproducibility verification (re-run produces byte-identical output via diff)
+
+---
+
+*End of SONNET-BRIEF.md — fourier v0.2.x testbed-expansion-c1-c4 + D6 Shaddack-empirical addendum.*
+*Apply to `lege-artis/fourier` Fortran + C++ backends at v0.2.0 baseline.*
+*Pascal + Rust ports inherit the patterns when they land in v0.2.2+ (parallel handoff at `_handoffs/v0.2.x-multi-language-ports/`).*
+
+**Acceptance gate D6:** 7 JSON fixtures committed and generator re-runnable (byte-identical output on re-run); per-backend test programs green on Fortran + C++ at Option G tolerance; physical-anchor feature checks pass for all fixtures carrying `narrow_band_features`; D6.3 cross-backend extension green.
+
+---
+
+## §4. Acceptance gates (rollup)
+
+| Gate | Pass condition | Tag at green |
+|---|---|---|
+| D1 + C3 side-quest | 6 textbook examples green per backend; all kernel routines cited; grep audit clean | `v0.0.X-d1-textbook-verbatim-green` |
+| D2 | Cooley-Tukey 1965 example green per backend | `v0.0.X-d2-cooley-tukey-1965-green` |
+| D3 | 7/7 IEEE-754 corners green per backend | `v0.0.X-d3-ieee754-corners-green` |
+| D4 | Nightly workflow runs green; slope in band; audit doc human-readable | `v0.0.X-d4-complexity-audit-green` |
+| D5 | Pairwise hex-identity across hand-rolled matrix; red on deliberate drift | `v0.0.X-d5-bit-identity-ci-green` |
+| D6 | 7 Shaddack-empirical fixtures green per backend (Fortran + C++ at SS-C close; Pascal + Rust extend trivially when those ports land); physical-anchor narrow-band feature checks pass; D6.3 cross-backend extension green | `v0.0.X-d6-shaddack-empirical-green` |
+| **Rollup** | All 6 gates green for Fortran + C++ (D1–D5 + D6); Pascal scaffold ready (tests + workflows extend to Pascal trivially when port lands) | **`v0.2.1`** with RELEASE-NOTES-v0.2.1.md authored mirroring v0.2.0 |
 
 ---
 
@@ -190,7 +291,7 @@ CI wires the grep audit as a pre-build step in each backend's workflow (`.github
 - **Rust backend implementation** — queued for v0.2.2; same forward-compatibility.
 - **Translations** of any text into CS / JA / DE / IT — v0.1.1+ workstream.
 - **Stage 5 performance flags** — D4 measures complexity at clarity-flag build to verify the algorithm IS O(N log N); Stage 5 will re-measure at perf-flag build to characterise constant-factor performance. Stage 5 is gated v0.5+ and not in scope here.
-- **Shad-tier chapters** — separate workstream.
+- **Shad-tier chapters** — separate workstream. (D6 fixtures are derived FROM Shaddack pipeline outputs but do not modify the chapter narrative; chapter minor-revision cross-references to fixtures are a follow-on workstream.)
 - **GW-solver-project** — parallel project; do not touch.
 
 ---
@@ -203,6 +304,9 @@ CI wires the grep audit as a pre-build step in each backend's workflow (`.github
 - IEEE Std 754-2019, *IEEE Standard for Floating-Point Arithmetic*. — corner-case behavior reference.
 - Higham, N. J. (2002). *Accuracy and Stability of Numerical Algorithms*, 2nd ed. SIAM. §4.2 — sqrt(N) accumulated-rounding scaling.
 - `_config/LEGE-ARTIS-LANGUAGE-DOCTRINE-v0.1.md` §4.4 — the C1–C4 contract.
+- Brigham, E. O. (1988). *The Fast Fourier Transform and Its Applications*. Prentice Hall. — analytical anchor for square/triangle harmonic series (D6-B1-S2, D6-B1-S3).
+- Lyne, A. G., & Graham-Smith, F. (2012). *Pulsar Astronomy*, 4th ed. Cambridge University Press. — pulsar spin-frequency reference (D6-B6).
+- Williams, M. M. R. (1974). *Random Processes in Nuclear Reactors*. Pergamon Press. — reactor neutron-count noise reference (D6-B7).
 
 ---
 
@@ -210,16 +314,78 @@ CI wires the grep audit as a pre-build step in each backend's workflow (`.github
 
 At end of work, author `_handoffs/v0.2.x-testbed-expansion-c1-c4/STATUS-REPORT-FILLED.md` with:
 
-1. Per-deliverable D1..D5 status (PASS / PARTIAL / BLOCKED) + commit hashes for each green checkpoint
+1. Per-deliverable D1..D6 status (PASS / PARTIAL / BLOCKED) + commit hashes for each green checkpoint
 2. C3 side-quest status: routines audited, allowlist entries authored, grep audit wired
 3. Tag-at-green log: which tags lit when, on which commits
 4. Cross-backend bit-identity report: the actual hex-identity table for the 6 golden vectors × (Fortran, C++)
 5. Complexity audit baseline: the regression coefficients + residuals for Fortran + C++ at the v0.2.1 baseline
 6. Blockers / open questions for v0.2.2 (when Pascal lands, when Rust lands)
 7. RELEASE-NOTES-v0.2.1.md authored, ready for Pete's review
+8. D6 fixture inventory: which 7 fixtures landed; worst-relative-error vs Python reference per fixture; per-backend physical-anchor feature check results; note any `synthetic-from-shad-narrative` substitutions made
 
 ---
 
 *End of SONNET-BRIEF.md — fourier v0.2.x testbed-expansion-c1-c4.*
 *Apply to `lege-artis/fourier` Fortran + C++ backends at v0.2.0 baseline.*
 *Pascal/Rust ports inherit the patterns when they land in v0.2.2+.*
+ D1 (which requires Pete to transcribe textbook numerics), D6 fixtures are fully self-contained: the Python generator produces them from pipeline code + CSV data. No Pete input is needed for D6.1.
+
+---
+
+## §4. Acceptance gates (rollup)
+
+| Gate | Pass condition | Tag at green |
+|---|---|---|
+| D1 + C3 side-quest | 6 textbook examples green per backend; all kernel routines cited; grep audit clean | `v0.0.X-d1-textbook-verbatim-green` |
+| D2 | Cooley-Tukey 1965 example green per backend | `v0.0.X-d2-cooley-tukey-1965-green` |
+| D3 | 7/7 IEEE-754 corners green per backend | `v0.0.X-d3-ieee754-corners-green` |
+| D4 | Nightly workflow runs green; slope in band; audit doc human-readable | `v0.0.X-d4-complexity-audit-green` |
+| D5 | Pairwise hex-identity across hand-rolled matrix; red on deliberate drift | `v0.0.X-d5-bit-identity-ci-green` |
+| D6 | 7 Shaddack-empirical fixtures green per backend (Fortran + C++ at SS-C close; Pascal + Rust extend trivially when those ports land); generator script re-runnable to byte-identical output | `v0.0.X-d6-shaddack-empirical-green` |
+| **Rollup** | All 6 gates green for Fortran + C++ (D1-D5 + D6); Pascal + Rust scaffolds ready (tests + workflows extend trivially when those ports land in v0.2.x-multi-language-ports) | **`v0.2.1`** with RELEASE-NOTES-v0.2.1.md authored mirroring v0.2.0 |
+
+---
+
+## §5. Out of scope
+
+- **Pascal backend implementation** — handled separately in `_handoffs/v0.2.x-multi-language-ports/JOB-2-FOURIER-V0.2-PASCAL-REFRESHED.md`. The testbed expansion here is **forward-compatible** with Pascal (the test programs are per-backend so Pascal port adds its own copy when it lands).
+- **Rust backend implementation** — handled separately in `_handoffs/v0.2.x-multi-language-ports/JOB-3-FOURIER-V0.2-RUST.md`. Same forward-compatibility.
+- **Translations** of any text into CS / JA / DE / IT — v0.1.1+ workstream.
+- **Stage 5 performance flags** — D4 measures complexity at clarity-flag build to verify the algorithm IS O(N log N); Stage 5 will re-measure at perf-flag build to characterise constant-factor performance. Stage 5 is gated v0.5+ and not in scope here.
+- **Shad-tier chapter authoring or revision** — separate workstream. D6 fixtures DERIVE from existing Shad-tier B1-B7 pipelines + chapter narrative parameters; D6 does NOT modify narrative text or chapter figures. If a Shad-tier chapter doesn't yet have its pipeline implemented in `examples/shad/`, D6.1 uses the synthetic-from-shad-narrative fallback per §3.7 — no upstream chapter dependency.
+- **GW-solver-project** — parallel project; do not touch.
+
+---
+
+## §6. References (citations the brief itself uses)
+
+- Press, W. H., Flannery, B. P., Teukolsky, S. A., & Vetterling, W. T. (1986). *Numerical Recipes in Pascal: The Art of Scientific Computing*. Cambridge University Press. — Pascal pedagogical anchor (D1).
+- Press, W. H., Teukolsky, S. A., Vetterling, W. T., & Flannery, B. P. (2007). *Numerical Recipes: The Art of Scientific Computing*, 3rd ed. Cambridge University Press. — modern Fortran + C++ anchor (D1).
+- Cooley, J. W., & Tukey, J. W. (1965). An algorithm for the machine calculation of complex Fourier series. *Math. Comp.*, 19(90), 297-301. — algorithmic origin anchor (D2).
+- IEEE Std 754-2019, *IEEE Standard for Floating-Point Arithmetic*. — corner-case behavior reference (D3).
+- Higham, N. J. (2002). *Accuracy and Stability of Numerical Algorithms*, 2nd ed. SIAM. §4.2 — sqrt(N) accumulated-rounding scaling (D4 + D6 Option G tolerance).
+- Brigham, E. O. (1988). *The Fast Fourier Transform and Its Applications*. Prentice-Hall. §6.3 — analytical Fourier series of square / triangle / RLC step responses (D6 B1 physical anchors).
+- Lyne, A. G., & Graham-Smith, F. (2012). *Pulsar Astronomy*, 4th ed. Cambridge University Press. — pulsar timing spectral analysis (D6 B6 anchor).
+- Williams, M. M. R. (1974). *Random Processes in Nuclear Reactors*. Pergamon Press. — reactor neutron-count flicker noise (D6 B7 anchor).
+- `_config/LEGE-ARTIS-LANGUAGE-DOCTRINE-v0.1.md` §4.4 — the C1-C4 contract.
+
+---
+
+## §7. STATUS report template
+
+At end of work, author `_handoffs/v0.2.x-testbed-expansion-c1-c4/STATUS-REPORT-FILLED.md` with:
+
+1. Per-deliverable D1..D6 status (PASS / PARTIAL / BLOCKED) + commit hashes for each green checkpoint
+2. C3 side-quest status: routines audited, allowlist entries authored, grep audit wired
+3. Tag-at-green log: which tags lit when, on which commits
+4. Cross-backend bit-identity report: the actual hex-identity table for the (6 golden + 6+ textbook-verbatim + 1 Cooley-Tukey + 7 Shaddack-empirical) fixtures × (Fortran, C++) pairs
+5. Complexity audit baseline: the regression coefficients + residuals for Fortran + C++ at the v0.2.1 baseline
+6. Blockers / open questions for v0.2.2 (when Pascal lands, when Rust lands)
+7. RELEASE-NOTES-v0.2.1.md authored, ready for Pete's review
+8. D6 fixture inventory report: 7 fixtures committed; per-fixture provenance (real pipeline vs synthetic-from-shad-narrative); generator-script reproducibility verification (re-run produces byte-identical output via diff)
+
+---
+
+*End of SONNET-BRIEF.md — fourier v0.2.x testbed-expansion-c1-c4 + D6 Shaddack-empirical addendum.*
+*Apply to `lege-artis/fourier` Fortran + C++ backends at v0.2.0 baseline.*
+*Pascal + Rust ports inherit the patterns when they land via `_handoffs/v0.2.x-multi-language-ports/`.*
