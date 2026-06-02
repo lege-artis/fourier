@@ -1,0 +1,26 @@
+[package]
+name = "lege-artis-fourier"
+version = "0.2.1"
+edition = "2021"
+rust-version = "1.70"
+authors = ["Petr Yamyang <pete@yamyang.org>"]
+license = "Apache-2.0"
+description = "Canonical reference implementation of the Discrete Fourier Transform"
+repository = "https://github.com/lege-artis/fourier"
+
+[dependencies]
+num-complex = "0.4"
+
+[dev-dependencies]
+serde_json = "1.0"
+
+[profile.dev]
+opt-level = 0
+debug = true
+overflow-checks = true
+
+[profile.release]
+opt-level = 1
+debug = true
+overflow-checks = true
+lto = false
