@@ -70,74 +70,108 @@ fn load_golden_file(path: &str) -> Vec<(String, Vec<Complex64>, Vec<Complex64>)>
     }).collect()
 }
 
-// Run all cases in one JSON file; return (pass_count, total_count, worst_metric).
-fn run_golden_file(
-    path: &str,
-    n_len: usize,
-    pass_total: &mut usize,
-    fail_total: &mut usize,
-) -> f64 {
+// Run all cases in one JSON file; assert per element; return worst metric.
+fn run_golden_file(path: &str, n_len: usize) -> f64 {
     let gate = 1.0e-13_f64 * (n_len as f64).sqrt();
     let cases = load_golden_file(path);
-    let mut worst = 0.0_f64;
+    let mut worst_all = 0.0_f64;
 
     for (name, input, oracle) in &cases {
         let got = dft(input);
-        let mut case_pass = 0usize;
-        let mut case_fail = 0usize;
         let mut case_worst = 0.0_f64;
 
         for k in 0..n_len {
             let (pass, metric) = assert_golden_elem(got[k], oracle[k], gate);
             if metric > case_worst { case_worst = metric; }
-            if pass { case_pass += 1; } else {
-                case_fail += 1;
-                println!("  FAIL  N={} {} k={}  metric={:.3E}  gate={:.2E}",
-                         n_len, name, k, metric, gate);
-            }
+            assert!(pass,
+                "N={} {} k={}: metric={:.3E} exceeds gate={:.2E}",
+                n_len, name, k, metric, gate);
         }
-        if case_worst > worst { worst = case_worst; }
-        *pass_total += case_pass;
-        *fail_total += case_fail;
-
-        if case_fail == 0 {
-            println!("  N={:2}  {:40}  {}/{} PASS  gate={:.2E}  worst={:.3E}",
-                     n_len, name, case_pass, n_len, gate, case_worst);
-        }
+        if case_worst > worst_all { worst_all = case_worst; }
+        println!("  N={:2}  {:40}  {}/{} PASS  gate={:.2E}  worst={:.3E}",
+                 n_len, name, n_len, n_len, gate, case_worst);
     }
-    worst
+    worst_all
 }
 
-fn main() {
-    println!("=========================================================");
-    println!(" lege-artis/fourier - DFT golden-vector verification (v0.2.1 Rust ref)");
-    println!("=========================================================");
+// Load a flat JSON file (single case at root level, no test_cases wrapper).
+// Used for dft_n=64_cosine_leakage.json which has the schema:
+//   { "input": [[re,im],...], "output": [[re,im],...], ... }
+fn load_golden_file_flat(path: &str) -> (String, Vec<Complex64>, Vec<Complex64>) {
+    let raw = fs::read_to_string(path)
+        .unwrap_or_else(|e| panic!("Cannot open golden file {}: {}", path, e));
+    let root: Value = serde_json::from_str(&raw)
+        .unwrap_or_else(|e| panic!("JSON parse error in {}: {}", path, e));
 
-    // Path from crate root (backends/rust/) to shared/golden-vectors/
-    let golden_base = "../../shared/golden-vectors";
+    let parse_array = |key: &str| -> Vec<Complex64> {
+        root[key].as_array()
+            .unwrap_or_else(|| panic!("'{}' not found in {}", key, path))
+            .iter()
+            .map(|pair| {
+                let arr = pair.as_array().unwrap();
+                Complex64::new(arr[0].as_f64().unwrap(), arr[1].as_f64().unwrap())
+            })
+            .collect()
+    };
 
-    let sizes: &[(usize, &str)] = &[
-        (2,  "dft_n=2.json"),
-        (4,  "dft_n=4.json"),
-        (8,  "dft_n=8.json"),
-        (16, "dft_n=16.json"),
-        (64, "dft_n=64.json"),
-        (64, "dft_n=64_cosine_leakage.json"),
-    ];
+    let desc = root["description"].as_str().unwrap_or("flat_case").to_string();
+    (desc, parse_array("input"), parse_array("output"))
+}
 
-    let mut pass_total = 0usize;
-    let mut fail_total = 0usize;
-    let mut worst_all = 0.0_f64;
+// Path from crate root (backends/rust/) to shared/golden-vectors/
+const GOLDEN_BASE: &str = "../../shared/golden-vectors";
 
-    for &(n, fname) in sizes {
-        let path = format!("{}/{}", golden_base, fname);
-        let worst = run_golden_file(&path, n, &mut pass_total, &mut fail_total);
-        if worst > worst_all { worst_all = worst; }
+#[test]
+fn test_golden_dft_n2() {
+    let path = format!("{}/dft_n=2.json", GOLDEN_BASE);
+    let worst = run_golden_file(&path, 2);
+    println!("Golden N=2  worst_err={:.3E}", worst);
+}
+
+#[test]
+fn test_golden_dft_n4() {
+    let path = format!("{}/dft_n=4.json", GOLDEN_BASE);
+    let worst = run_golden_file(&path, 4);
+    println!("Golden N=4  worst_err={:.3E}", worst);
+}
+
+#[test]
+fn test_golden_dft_n8() {
+    let path = format!("{}/dft_n=8.json", GOLDEN_BASE);
+    let worst = run_golden_file(&path, 8);
+    println!("Golden N=8  worst_err={:.3E}", worst);
+}
+
+#[test]
+fn test_golden_dft_n16() {
+    let path = format!("{}/dft_n=16.json", GOLDEN_BASE);
+    let worst = run_golden_file(&path, 16);
+    println!("Golden N=16  worst_err={:.3E}", worst);
+}
+
+#[test]
+fn test_golden_dft_n64() {
+    let path = format!("{}/dft_n=64.json", GOLDEN_BASE);
+    let worst = run_golden_file(&path, 64);
+    println!("Golden N=64  worst_err={:.3E}", worst);
+}
+
+#[test]
+fn test_golden_dft_n64_cosine_leakage() {
+    let path = format!("{}/dft_n=64_cosine_leakage.json", GOLDEN_BASE);
+    let n_len = 64usize;
+    let gate = 1.0e-13_f64 * (n_len as f64).sqrt();
+    let (name, input, oracle) = load_golden_file_flat(&path);
+    let got = dft(&input);
+    let mut worst = 0.0_f64;
+    for k in 0..n_len {
+        let (pass, metric) = assert_golden_elem(got[k], oracle[k], gate);
+        if metric > worst { worst = metric; }
+        assert!(pass,
+            "N={} {} k={}: metric={:.3E} exceeds gate={:.2E}",
+            n_len, name, k, metric, gate);
     }
-
-    println!("=========================================================");
-    println!(" Golden suite: {}/{} element-checks PASS  worst={:.3E}",
-             pass_total, pass_total + fail_total, worst_all);
-    println!("=========================================================");
-    std::process::exit(if fail_total > 0 { 1 } else { 0 });
+    println!("  N={:2}  {:40}  {}/{} PASS  gate={:.2E}  worst={:.3E}",
+             n_len, name, n_len, n_len, gate, worst);
+    println!("Golden N=64 cosine_leakage  worst_err={:.3E}", worst);
 }
