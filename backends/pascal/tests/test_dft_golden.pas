@@ -1,9 +1,9 @@
 {$mode objfpc}{$H+}
 { SPDX-License-Identifier: Apache-2.0 }
 { test_dft_golden.pas - Golden-vector verification for lege-artis/fourier     }
-{ Reads 5 JSON files from shared/golden-vectors/ and verifies Dft() output.  }
+{ Reads 6 JSON files from shared/golden-vectors/ and verifies Dft() output.  }
 { Gate: Option G (Higham s4.2): |got-exp|/max(|exp|,1) <= 1e-13*sqrt(N).    }
-{ 748 total element checks. Source: ASCII-only (KB-039). @license Apache 2.0 }
+{ 812 total element checks. Source: ASCII-only (KB-039). @license Apache 2.0 }
 
 program test_dft_golden;
 
@@ -146,6 +146,7 @@ begin
   RunGoldenFile('dft_n=8.json');
   RunGoldenFile('dft_n=16.json');
   RunGoldenFile('dft_n=64.json');
+  RunGoldenFile('dft_n=64_cosine_leakage.json');
 
   WriteLn;
   WriteLn('=========================================================');

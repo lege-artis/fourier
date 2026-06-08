@@ -39,6 +39,8 @@ program test_dft_golden
     call run_golden_file(sizes(i), pass_total, fail_total)
   end do
 
+  call run_leakage_file(pass_total, fail_total)
+
   write(*, '(a,i0,a,i0,a)') &
     "Golden vector suite: ", pass_total, " PASS  ", fail_total, " FAIL"
   if (fail_total > 0) stop 1
@@ -151,5 +153,78 @@ contains
     close(unit_num)
 
   end subroutine run_golden_file
+
+  ! ------------------------------------------------------------------ leakage
+
+  subroutine run_leakage_file(pass_total, fail_total)
+    integer, intent(inout) :: pass_total, fail_total
+
+    integer, parameter :: nlen = 64
+    integer       :: unit_num, ios, num_cases, dummy_n, ic, k
+    character(len=64)  :: case_name
+    character(len=128) :: dat_path
+    complex(dp), allocatable :: x_in(:), x_out_oracle(:), X_tmp(:)
+    real(dp) :: re_val, im_val, gate
+    integer  :: pass_case, fail_case
+
+    dat_path = "build/golden/dft_n_64_cosine_leakage.dat"
+
+    open(newunit=unit_num, file=trim(dat_path), status='old', action='read', &
+         form='formatted', iostat=ios)
+    if (ios /= 0) then
+      write(*, '(3a)') "FATAL: cannot open [", trim(dat_path), "]"
+      write(*, '(a)')  "       Run: make golden-data   (or python ../../tools/json_to_fortran_data.py)"
+      stop 2
+    end if
+
+    ! Header: N  num_cases
+    read(unit_num, *) dummy_n, num_cases
+
+    ! Option G gate: 1e-13 * sqrt(64) = 8.00e-13
+    gate = 1.0e-13_dp * sqrt(real(nlen, dp))
+
+    allocate(x_in(nlen), x_out_oracle(nlen))
+
+    do ic = 1, num_cases
+
+      read(unit_num, '(a64)') case_name
+
+      do k = 1, nlen
+        read(unit_num, *) re_val, im_val
+        x_in(k) = cmplx(re_val, im_val, kind=dp)
+      end do
+
+      do k = 1, nlen
+        read(unit_num, *) re_val, im_val
+        x_out_oracle(k) = cmplx(re_val, im_val, kind=dp)
+      end do
+
+      X_tmp = dft(x_in)
+
+      pass_case = 0
+      fail_case = 0
+      do k = 1, nlen
+        call assert_golden( &
+          "N=64 " // trim(case_name) // " k=" // trim(itoa(k-1)), &
+          X_tmp(k), x_out_oracle(k), gate, pass_case, fail_case)
+      end do
+
+      pass_total = pass_total + pass_case
+      fail_total = fail_total + fail_case
+
+      if (fail_case == 0) then
+        write(*, '(2x,a,2x,a,2x,i0,a,a,es9.2,a)') &
+          "N=64", trim(case_name), pass_case, " PASS", &
+          "  gate=", gate, ""
+      end if
+
+      deallocate(X_tmp)
+
+    end do
+
+    deallocate(x_in, x_out_oracle)
+    close(unit_num)
+
+  end subroutine run_leakage_file
 
 end program test_dft_golden

@@ -68,15 +68,11 @@ static bool read_n_complex(std::ifstream& fh, std::size_t n, cvector& out) {
 }
 
 // --------------------------------------------------------------------------
-// Process one .dat file; update pass/fail totals.
+// Process one .dat file by explicit path; update pass/fail totals.
 // Returns false on FATAL file-format error (caller should abort suite).
 // --------------------------------------------------------------------------
-static bool run_golden_file(int nlen, int& pass_total, int& fail_total) {
-    char path_buf[128];
-    std::snprintf(path_buf, sizeof path_buf,
-                  "build/golden/dft_n_%d.dat", nlen);
-    const std::string dat_path = path_buf;
-
+static bool run_golden_file_named(const std::string& dat_path, int nlen,
+                                  int& pass_total, int& fail_total) {
     std::ifstream fh(dat_path);
     if (!fh.is_open()) {
         std::printf("FATAL: cannot open [%s]\n", dat_path.c_str());
@@ -107,7 +103,7 @@ static bool run_golden_file(int nlen, int& pass_total, int& fail_total) {
         if (pos != std::string::npos) case_name.erase(pos + 1);
 
         // Input
-        if (!read_n_complex(fh, static_cast<std::size_t>(nlen), x_in))   return false;
+        if (!read_n_complex(fh, static_cast<std::size_t>(nlen), x_in))    return false;
         // Oracle output
         if (!read_n_complex(fh, static_cast<std::size_t>(nlen), x_oracle)) return false;
 
@@ -140,6 +136,18 @@ static bool run_golden_file(int nlen, int& pass_total, int& fail_total) {
     return true;
 }
 
+// --------------------------------------------------------------------------
+// Process one .dat file; update pass/fail totals.
+// Constructs the path from nlen using the standard naming convention.
+// Returns false on FATAL file-format error (caller should abort suite).
+// --------------------------------------------------------------------------
+static bool run_golden_file(int nlen, int& pass_total, int& fail_total) {
+    char path_buf[128];
+    std::snprintf(path_buf, sizeof path_buf,
+                  "build/golden/dft_n_%d.dat", nlen);
+    return run_golden_file_named(path_buf, nlen, pass_total, fail_total);
+}
+
 int main() {
     std::printf("Running DFT golden-vector verification (v0.2.0 C++ ref)...\n");
 
@@ -152,6 +160,13 @@ int main() {
             std::printf("ABORT: file-format error processing N=%d\n", n);
             return 2;
         }
+    }
+
+    // Spectral leakage demonstration case (cosine at non-integer frequency)
+    if (!run_golden_file_named("build/golden/dft_n_64_cosine_leakage.dat",
+                               64, pass_total, fail_total)) {
+        std::printf("ABORT: file-format error processing cosine_leakage\n");
+        return 2;
     }
 
     std::printf("Golden vector suite: %d PASS  %d FAIL\n",

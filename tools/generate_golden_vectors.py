@@ -154,25 +154,30 @@ def emit_pt_dft_03b_leakage() -> None:
     X, agreement = cross_check(x, "PT-DFT-03B leakage")
     bundle = {
         "schema_version": "1.0",
-        "testbed": "PT-DFT-03B",
-        "description": "Cosine at non-integer frequency 5.5; spectral leakage profile",
-        "physics_source": "Thorne2017 §6.2 + OppenheimSchafer3rd §10",
+        "algorithm": "DFT",
         "N": N,
-        "convention": "asymmetric forward",
-        "precision": "double",
+        "convention": "asymmetric forward (no 1/N in forward); "
+                      "matches OppenheimSchafer3rd §8.2 and numpy.fft.fft",
+        "precision": "double (IEEE 754 binary64)",
         "generated_at": _dt.datetime.utcnow().isoformat(timespec="seconds") + "Z",
         "oracles": ORACLE_VERSION,
         "producing_script": "tools/generate_golden_vectors.py",
         "epsilon_used": 1e-13,
-        "input": complex_to_json(x),
-        "output": complex_to_json(X),
-        "agreement": agreement,
-        "single_oracle": False,
+        "test_cases": {
+            "cosine_leakage_f5p5": {
+                "description": "Cosine at non-integer frequency 5.5; spectral leakage profile",
+                "physics_source": "Thorne2017 §6.2 + OppenheimSchafer3rd §10",
+                "input": complex_to_json(x),
+                "output": complex_to_json(X),
+                "agreement": agreement,
+                "single_oracle": False,
+            }
+        },
     }
     out_path = OUT_DIR / "dft_n=64_cosine_leakage.json"
     out_path.write_text(json.dumps(bundle, indent=2))
     sha = _hashlib.sha256(out_path.read_bytes()).hexdigest()[:16]
-    print(f"[OK] {out_path.relative_to(REPO_ROOT)} (PT-DFT-03B leakage) — sha256={sha}")
+    print(f"[OK] {out_path.relative_to(REPO_ROOT)} (PT-DFT-03B leakage) — 1 test case — sha256={sha}")
 
 if __name__ == "__main__":
     print(f"== generate_golden_vectors.py ==")

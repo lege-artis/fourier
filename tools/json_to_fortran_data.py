@@ -3,8 +3,11 @@
 json_to_fortran_data.py -- convert golden-vector JSON files to .dat (cross-language)
 
 Reads:  shared/golden-vectors/dft_n={2,4,8,16,64}.json
+        shared/golden-vectors/dft_n=64_cosine_leakage.json
 Emits:  backends/fortran/build/golden/dft_n={2,4,8,16,64}.dat
+        backends/fortran/build/golden/dft_n_64_cosine_leakage.dat
         backends/cpp/build/golden/dft_n={2,4,8,16,64}.dat   (v0.2.0 C++ port)
+        backends/cpp/build/golden/dft_n_64_cosine_leakage.dat
 
 The .dat format is language-agnostic (Fortran-name retained for historical
 continuity; both Fortran and C++ tests read the same format). Future ports
@@ -73,8 +76,37 @@ def convert(n: int) -> None:
         print(f"[OK] {rel} -- N={n}, {num_cases} cases")
 
 
+def convert_named(json_name: str, dat_name: str) -> None:
+    """Convert any wrapped-schema JSON by filename to a .dat file in all OUT_DIRS.
+
+    The JSON must have the standard bundle shape::
+
+        { "n": <int>, "test_cases": { <case_name>: { "input": [...], "output": [...] }, ... } }
+
+    Args:
+        json_name: filename (not path) inside shared/golden-vectors/, e.g.
+                   "dft_n=64_cosine_leakage.json"
+        dat_name:  output filename (not path) inside each OUT_DIR, e.g.
+                   "dft_n_64_cosine_leakage.dat"
+    """
+    json_path = GV_DIR / json_name
+    with open(json_path, encoding="utf-8") as fh:
+        bundle = json.load(fh)
+
+    n = bundle.get("n") or bundle["N"]
+    cases = bundle["test_cases"]
+    num_cases = len(cases)
+
+    for out_dir in OUT_DIRS:
+        out_path = out_dir / dat_name
+        emit_dat(out_path, n, cases)
+        rel = out_path.relative_to(REPO_ROOT).as_posix()
+        print(f"[OK] {rel} -- N={n}, {num_cases} cases")
+
+
 if __name__ == "__main__":
     print("== json_to_fortran_data.py ==")
     for n in SIZES:
         convert(n)
+    convert_named("dft_n=64_cosine_leakage.json", "dft_n_64_cosine_leakage.dat")
     print("Done.")
