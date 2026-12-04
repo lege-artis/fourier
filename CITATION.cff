@@ -1,0 +1,27 @@
+# Citation File Format (CFF) v1.2.0 — renders as "Cite this repository" on GitHub.
+cff-version: 1.2.0
+title: "lege-artis/fourier: canonical DFT/FFT reference implementation in four languages"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - given-names: Petr
+    family-names: Zemla
+    orcid: "https://orcid.org/0009-0005-1977-5425"
+abstract: >-
+  Canonical reference implementation of the discrete Fourier transform
+  and the Cooley-Tukey FFT in Fortran, C++, Pascal and Rust. Every
+  backend passes the same 63 assertions and 812 golden-vector element
+  checks at locked tolerance gates, with bit-identical worst-error
+  numbers; one 4-ULP difference between two libm sine implementations
+  is recorded as the boundary of the claim.
+keywords:
+  - discrete Fourier transform
+  - fast Fourier transform
+  - reference implementation
+  - floating-point reproducibility
+  - cross-language verification
+repository-code: "https://github.com/lege-artis/fourier"
+url: "https://github.com/lege-artis/fourier"
+license: Apache-2.0
+version: 0.3.2
+date-released: 2026-12-04

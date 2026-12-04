@@ -108,7 +108,7 @@ Requires gfortran (tested on 13.x), GNU Make, Python 3 with NumPy + SciPy (for r
 ## Citation
 
 ```
-Yamyang, P. (2026). lege-artis/fourier v0.1.0 — canonical Fortran reference
+Zemla, P. (2026). lege-artis/fourier v0.1.0 — canonical Fortran reference
 implementation of the Discrete Fourier Transform.
 https://github.com/lege-artis/fourier (tag v0.1.0)
 ```
@@ -117,7 +117,7 @@ https://github.com/lege-artis/fourier (tag v0.1.0)
 
 - **Code** (everything under `backends/`, `tools/`, Makefiles, GitHub Actions): Apache License 2.0 — see `LICENSE`
 - **Documentation** (everything under `docs/`, `shared/`, `_specs/`, this file): Creative Commons Attribution-ShareAlike 4.0 International — see `LICENSE-DOCS`
-- **Trademark notice**: the names `MIM2000`, `Improwave`, and the personal name `Petr Yamyang` are not licensed for derivative use — see `TRADEMARK.md`
+- **Trademark notice**: the names `MIM2000`, `Improwave`, and the personal name `Petr Zemla` are not licensed for derivative use — see `TRADEMARK.md`
 
 ## Acknowledgements
 

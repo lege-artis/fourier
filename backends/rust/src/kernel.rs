@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Copyright 2024 Petr Yamyang and contributors.
+// Copyright 2024 Petr Zemla and contributors.
 // See NOTICE for trademark notices.
 
 use num_complex::Complex;

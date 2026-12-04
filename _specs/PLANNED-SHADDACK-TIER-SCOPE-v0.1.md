@@ -2,7 +2,7 @@
 
 **Status:** SCOPE LOCKED · IMPLEMENTATION ON-DECK (raised priority — see §7)
 **Target version:** runs alongside v0.2.0 code work (not after); first deliverable batch covers bands B1+B2+B3 as a coherent published package
-**Author:** Petr Yamyang
+**Author:** Petr Zemla
 **Date:** 2026-05-10 (v0.2 — name "Shaddack" replaced by "Shad" / "Just Shad" per project owner 2026-05-10; first-deliverable scope expanded from B1-only to B1+B2+B3; priority raised to alongside-code-and-tests)
 **License:** CC-BY-SA-4.0 (this is a docs scope-doc)
 **Filename note:** the file path retains `PLANNED-SHADDACK-TIER-SCOPE-v0.1.md` for path continuity from v0.1.0 release; treat the filename as historical paper-trail. The active name for this doc tier is **"Shad-tier"** or, in deliverable titles, **"Just Shad's Guide"**.

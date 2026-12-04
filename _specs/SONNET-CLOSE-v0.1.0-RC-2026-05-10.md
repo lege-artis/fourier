@@ -23,7 +23,7 @@ Golden-vector count breakdown: N=2: 12, N=4: 32, N=8: 64, N=16: 128, N=64: 512 =
 
 | Repo | Branch/ref | SHA | Tag |
 |------|-----------|-----|-----|
-| petr-yamyang/VibeCodeProjects | thinkpad | `3f3fae2` | `v0.0.5-fortran-golden-green` |
+| (private development repository) | thinkpad | `3f3fae2` | `v0.0.5-fortran-golden-green` |
 | lege-artis/fourier | main | `ebd94bf` | `v0.0.5-fortran-golden-green` |
 
 Prior milestone tags (all on lege-artis/fourier + monorepo):

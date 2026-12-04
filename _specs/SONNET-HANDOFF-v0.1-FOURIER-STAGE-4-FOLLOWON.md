@@ -1,7 +1,7 @@
 # Sonnet Handoff — `lege-artis/fourier` Stage-4 Follow-on (Property + Physics + Golden Tests)
 
 **Status:** Ready to delegate
-**Author:** Petr Yamyang (Opus session 2026-05-09)
+**Author:** Petr Zemla (Opus session 2026-05-09)
 **Target executor:** Sonnet session(s), one per Job, runnable independently
 **Locks-in version:** Monorepo `0079b1b` / lege-artis/fourier `24531a0` / tag `v0.0.2-fortran-ref-green`
 **Goal of follow-on:** drive Fortran reference from v0.0.2 (5/5 unit) to v0.1.0-rc (5 unit + 6 property + 4 physics + 6 golden = 21+ tests, all green at 1e-13 gate)
@@ -196,7 +196,7 @@ Tag at completion: `v0.0.5-fortran-golden-green`. After Job-1 + Job-2 + Job-3 al
 
 ## 6. Cross-job context (read once, applies to all jobs)
 
-- Repo state: monorepo private @ github:petr-yamyang/VibeCodeProjects, branch `thinkpad`. lege-artis/fourier private mirror @ github:lege-artis/fourier, branch `main`, sync via `git subtree push --prefix=fourier lege-artis-fourier main`
+- Repo state: a private development repository, branch `thinkpad`. lege-artis/fourier private mirror @ github:lege-artis/fourier, branch `main`, sync via `git subtree push --prefix=fourier lege-artis-fourier main`
 - All three jobs are independent — Sonnet can run them in parallel sessions
 - Each job ends with: tests green + commit + monorepo tag + lege-artis subtree-push + lege-artis tag mirror (per pattern in §2.5)
 - After all three green: monorepo state is **v0.1.0-rc**, lege-artis/fourier is ready for public flip (Opus does the public-flip + final v0.1.0 tag, NOT Sonnet)

@@ -1,6 +1,6 @@
 !> @file   dft_kernel.f90
 !> @brief  Canonical DFT reference implementation for lege-artis/fourier
-!> @author Petr Yamyang
+!> @author Petr Zemla
 !> @date   2026-05-09 (v0.1.0)
 !>
 !> Faithful translation of `shared/canonical-equations/dft.md` Eq. DFT-1:

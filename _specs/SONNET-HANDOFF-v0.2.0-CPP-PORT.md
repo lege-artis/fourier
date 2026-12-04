@@ -1,7 +1,7 @@
 # Sonnet Handoff — `lege-artis/fourier` v0.2.0 C++ Port
 
 **Status:** Ready to delegate
-**Author:** Petr Yamyang (Opus session 2026-05-10)
+**Author:** Petr Zemla (Opus session 2026-05-10)
 **Target executor:** Sonnet session(s), runnable independently or in parallel with v0.2.0 Rust + Pascal ports
 **Locks-in version:** lege-artis/fourier v0.1.0 PUBLIC (`0106afb`); monorepo `b30999a`
 **Goal:** drive lege-artis/fourier from v0.1.0 (Fortran reference only) to v0.2.0-rc1 (Fortran + C++ both green at the same gates)

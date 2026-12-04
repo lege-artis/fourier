@@ -16,7 +16,7 @@ Pre-v0.1.0 — bootstrap phase. Repository is currently **private** during devel
 
 * Code: Apache License 2.0 — see `LICENSE`
 * Documentation: CC-BY-SA-4.0 — see `LICENSE-DOCS`
-* Names: `MIM2000` / `Improwave` / `Petr Yamyang` not licensed for derivative use — see `TRADEMARK.md`
+* Names: `MIM2000` / `Improwave` / `Petr Zemla` not licensed for derivative use — see `TRADEMARK.md`
 
 ## Central reference
 

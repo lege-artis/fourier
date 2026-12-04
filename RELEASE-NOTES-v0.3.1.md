@@ -161,7 +161,7 @@ Three findings from the four-language ports — none are bugs, but each is worth
 ## Citation
 
 ```
-Yamyang, P. (2026). lege-artis/fourier v0.3.1 — Fortran + C++ + Pascal + Rust
+Zemla, P. (2026). lege-artis/fourier v0.3.1 — Fortran + C++ + Pascal + Rust
 canonical reference implementations of the Discrete Fourier Transform.
 https://github.com/lege-artis/fourier (tag v0.3.1)
 ```
@@ -170,7 +170,7 @@ https://github.com/lege-artis/fourier (tag v0.3.1)
 
 - **Code** (everything under `backends/`, `tools/`, Makefiles, GitHub Actions): Apache License 2.0 — see `LICENSE`
 - **Documentation** (everything under `docs/`, `shared/`, `_specs/`, `_handoffs/`, this file): Creative Commons Attribution-ShareAlike 4.0 International — see `LICENSE-DOCS`
-- **Trademark notice**: the names `MIM2000`, `Improwave`, and the personal name `Petr Yamyang` are not licensed for derivative use — see `TRADEMARK.md`
+- **Trademark notice**: the names `MIM2000`, `Improwave`, and the personal name `Petr Zemla` are not licensed for derivative use — see `TRADEMARK.md`
 
 ## Acknowledgements
 

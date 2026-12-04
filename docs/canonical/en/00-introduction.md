@@ -100,7 +100,7 @@ Translations are not mechanical; they may refine concepts where the source langu
 
 ## §8. License attribution
 
-This documentation, including the chapters that follow, is licensed under **CC-BY-SA-4.0**. You may reuse it (with attribution) and create derivative works (which must also be CC-BY-SA-4.0). The code in this repository is separately licensed under Apache 2.0 — see `LICENSE`. Names "MIM2000", "Improwave", and the personal name "Petr Yamyang" are not licensed for derivative use — see `TRADEMARK.md`.
+This documentation, including the chapters that follow, is licensed under **CC-BY-SA-4.0**. You may reuse it (with attribution) and create derivative works (which must also be CC-BY-SA-4.0). The code in this repository is separately licensed under Apache 2.0 — see `LICENSE`. Names "MIM2000", "Improwave", and the personal name "Petr Zemla" are not licensed for derivative use — see `TRADEMARK.md`.
 
 ---
 

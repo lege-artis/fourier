@@ -92,7 +92,7 @@ Requires gfortran 13+ for Fortran, g++ 11+ (or clang++ 14+) for C++. Both with G
 ## Citation
 
 ```
-Yamyang, P. (2026). lege-artis/fourier v0.2.0 — Fortran + C++ canonical
+Zemla, P. (2026). lege-artis/fourier v0.2.0 — Fortran + C++ canonical
 reference implementations of the Discrete Fourier Transform.
 https://github.com/lege-artis/fourier (tag v0.2.0)
 ```
@@ -101,7 +101,7 @@ https://github.com/lege-artis/fourier (tag v0.2.0)
 
 - **Code** (everything under `backends/`, `tools/`, Makefiles, GitHub Actions): Apache License 2.0 — see `LICENSE`
 - **Documentation** (everything under `docs/`, `shared/`, `_specs/`, this file): Creative Commons Attribution-ShareAlike 4.0 International — see `LICENSE-DOCS`
-- **Trademark notice**: the names `MIM2000`, `Improwave`, and the personal name `Petr Yamyang` are not licensed for derivative use — see `TRADEMARK.md`
+- **Trademark notice**: the names `MIM2000`, `Improwave`, and the personal name `Petr Zemla` are not licensed for derivative use — see `TRADEMARK.md`
 
 ## Acknowledgements
 
