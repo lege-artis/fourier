@@ -34,7 +34,7 @@ jobs:
 
       - name: Run unit tests
         working-directory: backends/fortran
-        run: make test
+        run: make test PYTHON=python3
 
       - name: Build status summary
         if: always()

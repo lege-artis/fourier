@@ -3,6 +3,9 @@ cff-version: 1.2.0
 title: "lege-artis/fourier: canonical DFT/FFT reference implementation in four languages"
 message: "If you use this software, please cite it as below."
 type: software
+# Concept DOI on Zenodo: resolves to the latest version and cites all of them. Each release has its own version
+# DOI on its Zenodo record. Zenodo does not read this field; GitHub's "Cite this repository" shows it.
+doi: 10.5281/zenodo.24831335
 authors:
   - given-names: Petr
     family-names: Zemla
@@ -23,5 +26,5 @@ keywords:
 repository-code: "https://github.com/lege-artis/fourier"
 url: "https://github.com/lege-artis/fourier"
 license: Apache-2.0
-version: 0.3.2
-date-released: 2026-12-04
+version: 0.3.3
+date-released: 2026-12-06

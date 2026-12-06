@@ -20,6 +20,8 @@ env/
 # ── Rust ──────────────────────────────────────────────────────────────────────
 backends/rust/target/
 Cargo.lock
+# the reference backend pins its dependency set: CI builds with Rust 1.70 (rust-version in Cargo.toml) and --locked
+!backends/rust/Cargo.lock
 
 # ── Scala / sbt ───────────────────────────────────────────────────────────────
 backends/scala/target/

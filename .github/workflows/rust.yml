@@ -30,13 +30,13 @@ jobs:
         uses: dtolnay/rust-toolchain@1.70
 
       - name: Build (reference flags -- opt-level=1, overflow-checks)
-        run: cargo build --release --verbose
+        run: cargo build --release --locked --verbose
 
       - name: Run all test suites (single-threaded for deterministic output)
-        run: cargo test --release --verbose -- --test-threads=1 --nocapture
+        run: cargo test --release --locked --verbose -- --test-threads=1 --nocapture
 
       - name: Clippy -- no unsafe blocks
-        run: cargo clippy -- -D unsafe_code
+        run: cargo clippy --locked -- -D unsafe_code
 
       - name: Build status summary
         if: always()

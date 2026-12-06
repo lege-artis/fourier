@@ -94,30 +94,6 @@ fn run_golden_file(path: &str, n_len: usize) -> f64 {
     worst_all
 }
 
-// Load a flat JSON file (single case at root level, no test_cases wrapper).
-// Used for dft_n=64_cosine_leakage.json which has the schema:
-//   { "input": [[re,im],...], "output": [[re,im],...], ... }
-fn load_golden_file_flat(path: &str) -> (String, Vec<Complex64>, Vec<Complex64>) {
-    let raw = fs::read_to_string(path)
-        .unwrap_or_else(|e| panic!("Cannot open golden file {}: {}", path, e));
-    let root: Value = serde_json::from_str(&raw)
-        .unwrap_or_else(|e| panic!("JSON parse error in {}: {}", path, e));
-
-    let parse_array = |key: &str| -> Vec<Complex64> {
-        root[key].as_array()
-            .unwrap_or_else(|| panic!("'{}' not found in {}", key, path))
-            .iter()
-            .map(|pair| {
-                let arr = pair.as_array().unwrap();
-                Complex64::new(arr[0].as_f64().unwrap(), arr[1].as_f64().unwrap())
-            })
-            .collect()
-    };
-
-    let desc = root["description"].as_str().unwrap_or("flat_case").to_string();
-    (desc, parse_array("input"), parse_array("output"))
-}
-
 // Path from crate root (backends/rust/) to shared/golden-vectors/
 const GOLDEN_BASE: &str = "../../shared/golden-vectors";
 
@@ -158,20 +134,9 @@ fn test_golden_dft_n64() {
 
 #[test]
 fn test_golden_dft_n64_cosine_leakage() {
+    // Since v0.3.1 this file has the wrapped schema of the others ("test_cases"); the flat loader is gone,
+    // as in the Fortran, C++ and Pascal backends (commit 1750653 had left the Rust test on the old schema).
     let path = format!("{}/dft_n=64_cosine_leakage.json", GOLDEN_BASE);
-    let n_len = 64usize;
-    let gate = 1.0e-13_f64 * (n_len as f64).sqrt();
-    let (name, input, oracle) = load_golden_file_flat(&path);
-    let got = dft(&input);
-    let mut worst = 0.0_f64;
-    for k in 0..n_len {
-        let (pass, metric) = assert_golden_elem(got[k], oracle[k], gate);
-        if metric > worst { worst = metric; }
-        assert!(pass,
-            "N={} {} k={}: metric={:.3E} exceeds gate={:.2E}",
-            n_len, name, k, metric, gate);
-    }
-    println!("  N={:2}  {:40}  {}/{} PASS  gate={:.2E}  worst={:.3E}",
-             n_len, name, n_len, n_len, gate, worst);
+    let worst = run_golden_file(&path, 64);
     println!("Golden N=64 cosine_leakage  worst_err={:.3E}", worst);
 }

@@ -1,5 +1,7 @@
 ﻿# lege-artis / fourier
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24831335.svg)](https://doi.org/10.5281/zenodo.24831335)
+
 Canonical reference implementation of FFT, DFT, and Numerical Partial Sum of Fourier Series.
 
 ## Status

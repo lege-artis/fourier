@@ -88,18 +88,20 @@ $(TEST_PHYS_BIN): $(OBJECTS) $(TESTS_PHYS) | $(BUILD_DIR)
 $(TEST_GOLD_BIN): $(OBJECTS) $(TESTS_GOLD) | $(BUILD_DIR)
 	$(FC) $(FFLAGS) -I$(BUILD_DIR) -o $@ $(OBJECTS) $(TESTS_GOLD)
 
-# Generate .dat files from golden-vector JSONs (runs python script from repo root)
+# Generate .dat files from golden-vector JSONs (runs python script from repo root).
+# PYTHON: 'python' by default (Windows); CI on Linux passes PYTHON=python3.
+PYTHON ?= python
 golden-data:
-	python ../../tools/json_to_fortran_data.py
+	$(PYTHON) ../../tools/json_to_fortran_data.py
 
 test: golden-data $(TEST_BIN) $(TEST_PROP_BIN) $(TEST_PHYS_BIN) $(TEST_GOLD_BIN)
-	@echo Running DFT unit tests (v0.1.0 reference)...
+	@echo Running DFT unit tests - v0.1.0 reference...
 	@$(TEST_BIN)
-	@echo Running DFT property tests (v0.1.0 reference)...
+	@echo Running DFT property tests - v0.1.0 reference...
 	@$(TEST_PROP_BIN)
-	@echo Running DFT physics testbeds (v0.1.0 reference)...
+	@echo Running DFT physics testbeds - v0.1.0 reference...
 	@$(TEST_PHYS_BIN)
-	@echo Running DFT golden-vector verification (v0.1.0 reference)...
+	@echo Running DFT golden-vector verification - v0.1.0 reference...
 	@$(TEST_GOLD_BIN)
 
 # Performance build -- Stage 5 / v0.5+; reuses sources, swaps flags.
