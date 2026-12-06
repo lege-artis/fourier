@@ -28,6 +28,8 @@ jobs:
 
       - name: Install Rust toolchain (stable 1.70+)
         uses: dtolnay/rust-toolchain@1.70
+        with:
+          components: clippy   # the minimal profile has no clippy; the lint step below needs it
 
       - name: Build (reference flags -- opt-level=1, overflow-checks)
         run: cargo build --release --locked --verbose
